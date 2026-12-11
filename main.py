@@ -4,12 +4,12 @@
 from pathlib import Path
 
 LINE = "OUT_OF_SERVICE: the elevator doors opened between floors onto a brick wall."
-TARGET = Path("/output") / "entry.txt"
+OUT_DIR = Path("/output")
 
 
 def place_line() -> None:
-    TARGET.parent.mkdir(parents=True, exist_ok=True)
-    TARGET.write_text(LINE + "\n", encoding="utf-8")
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    (OUT_DIR / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
