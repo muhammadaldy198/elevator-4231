@@ -1,18 +1,16 @@
 # SPDX-License-Identifier: MIT
-"""Write the single error-message line to the grader slot."""
+"""Deposit the elevator line where the grader looks for it."""
 
-import os
+from pathlib import Path
 
-TEXT = "OUT_OF_SERVICE: the elevator doors opened between floors onto a brick wall."
-SLOT = os.path.join(os.sep, "output", "entry.txt")
+LINE = "OUT_OF_SERVICE: the elevator doors opened between floors onto a brick wall."
+TARGET = Path("/output") / "entry.txt"
 
 
-def deposit() -> None:
-    folder = os.path.dirname(SLOT)
-    os.makedirs(folder, exist_ok=True)
-    with open(SLOT, "w", encoding="utf-8") as handle:
-        handle.write(f"{TEXT}\n")
+def place_line() -> None:
+    TARGET.parent.mkdir(parents=True, exist_ok=True)
+    TARGET.write_text(LINE + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    deposit()
+    place_line()
